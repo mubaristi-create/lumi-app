@@ -19,7 +19,7 @@ card.innerHTML=`<h2>Həftənin yarışı</h2><p id="competition-status" role="st
 <p>Fasilədə və söndürülmüş vaxtda yarış xalı hesablanmır. Oyun və hesab balansı işləməyə davam edir. Qazanılmış yarış xalları və əvvəlki qaliblər saxlanılır. Hər yeni kampaniya sıfır yarış xalı ilə başlayır.</p>
 <p>Başlanğıc və bitmə tarixlərini əl ilə seçə və ya gün sayını dəyişə bilərsən. Xal yığılmış yarışın başlanğıcı dəyişdirilmir.</p>
 <button class="primary" type="submit">Tarixləri və fasiləni saxla</button>
-<button type="button" id="competition-new">Növbəti kampaniyanı planlaşdır</button>
+<button type="button" id="competition-start-now">Yeni kampaniyanı indi başlat (cari nəticələr yekunlaşır)</button><button type="button" id="competition-new">Növbəti kampaniyanı planlaşdır</button>
 <button type="button" id="competition-reload">Yenidən yüklə</button></form><p id="competition-feedback" role="status"></p>`;
 panel.prepend(card);
 let state=null,roundId=null,busy=false;
@@ -42,6 +42,7 @@ $('competition-status').textContent=!s.enabled?'Söndürülüb. Yarış xalı he
 async function load(){fill(await rpc('overview'))}
 async function run(fn){if(busy)return;busy=true;card.querySelectorAll('button').forEach(b=>b.disabled=true);feedback.textContent='Saxlanılır…';try{await fn();await original();feedback.textContent='Serverdə saxlanıldı. Qayda tətbiqdə dərhal qüvvəyə minir.'}catch(e){feedback.textContent=({'Schedule changed; reload':'Ayarlar dəyişib. Yenidən yüklə və təkrar saxla.','Cannot move start after points were earned':'Xal toplanmış yarışın başlanğıc vaxtını dəyişmək olmaz.','Allow the configured break after the current campaign':'Əvvəlki kampaniyadan sonra seçilmiş fasilə günlərini saxla.','Invalid campaign dates':'Başlanğıc və gələcək bitmə vaxtını düzgün seç. Müddət 1 saat–60 gün olmalıdır.','Campaign dates overlap':'Bu tarixlər başqa kampaniya ilə üst-üstə düşür.','Campaign already finished':'Yarış artıq bitib. Növbəti kampaniyanı planlaşdır.','New campaign must start in the future':'Yeni kampaniya üçün gələcək başlanğıc vaxtı seç.','Admin access required':'Admin girişi təsdiqlənmədi. Yenidən daxil ol.'})[e.message]||'Saxlanılmadı. Bağlantını yoxla və yenidən cəhd et.'}finally{busy=false;card.querySelectorAll('button').forEach(b=>b.disabled=false)}}
 form.onsubmit=e=>{e.preventDefault();if(!state||!form.reportValidity())return;run(async()=>fill(await rpc('save',{version:state.schedule.version,round_id:roundId,title:form.elements.title.value.trim(),starts_at:iso(form.elements.starts_at.value),ends_at:iso(form.elements.ends_at.value),gap_days:Number(form.elements.gap_days.value),auto_repeat:form.elements.auto_repeat.checked,enabled:form.elements.enabled.checked,reason:'Admin: kampaniya tarixləri və fasilə'})))};
+$('competition-start-now').onclick=()=>state&&run(async()=>fill(await rpc('start_now',{duration_days:Number(form.elements.duration.value)||7,reason:'Admin: yeni kampaniyanı dərhal başlat'})));
 $('competition-toggle').onclick=()=>state&&run(async()=>fill(await rpc('toggle',{enabled:!state.enabled,reason:'Admin: həftənin yarışı aç/söndür'})));
 $('competition-reload').onclick=()=>run(load);
 $('competition-new').onclick=()=>{if(state){fill(state,true);feedback.textContent='Yeni kampaniyanın tarixlərini yoxla və Saxla düyməsinə bas.'}};

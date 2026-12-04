@@ -1,0 +1,20 @@
+{
+  "original": 2000,
+  "added": 8000,
+  "total": 10000,
+  "distribution": {
+    "easy": 3200,
+    "medium": 3200,
+    "hard": 1200,
+    "expert": 400
+  },
+  "attemptsByTier": {
+    "easy": 41844,
+    "medium": 33277,
+    "hard": 38351,
+    "expert": 11445
+  },
+  "maxBoard": 9,
+  "maxLetters": 8,
+  "seed": 211202612
+}

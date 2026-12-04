@@ -57,7 +57,6 @@
         <label>İstifadəçi adı<input name="username" autocomplete="username" placeholder="İstifadəçi adın" required minlength="3"></label>
         <label>E-poçt<input name="email" type="email" autocomplete="email" placeholder="ad@numune.az" required></label>
         <label>Telefon nömrəsi<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+994 50 123 45 67" required></label>
-        <label>Promokod (istəyə bağlı)<input name="promoCode" autocomplete="off" maxlength="40" placeholder="Dostunun promokodu"></label>
         <label>Şifrə<input name="password" type="password" autocomplete="new-password" placeholder="Ən azı 8 simvol" required minlength="8"></label>
         <label>Şifrənin təkrarı<input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Şifrəni yenidən yaz" required minlength="8"></label>
         <p class="form-error" id="signup-error" role="alert"></p>
@@ -104,7 +103,7 @@
       <div class="home-content">
         <section class="campaign-section" aria-label="LUMI təklifləri"><div class="section-heading"><h2>Sənin üçün</h2><span>OYNA · TOPLA · QAZAN</span></div><div class="campaign-track" id="campaign-track" tabindex="0">
 <article class="campaign-card prize-slide"><div class="campaign-art"><img src="assets-campaign-challenge-portrait.png" alt="Lumi maskotları qızılı kubokla qələbəni qeyd edir"></div><div class="campaign-copy"><span class="eyebrow">HƏFTƏLİK YARIŞ · İLK 3-LÜK</span><h2>Həftənin zirvəsinə<br>sən yüksəl!</h2><p>Xal limiti yoxdur. Həftənin sonunda ən çox LUMI toplayan 3 nəfər qalib olur.</p><button class="promo-button" id="gift-open">Ətraflı bax</button></div></article>
-<article class="campaign-card friends-slide"><div class="mascot-window friends-art"><img src="assets-mascot-03.png" alt="Dost olan LUMI maskotları" draggable="false"></div><div class="campaign-copy"><span class="eyebrow">DOSTLARLA DAHA MARAQLI</span><h2>3 dostunu gətir,<br>1000 LUMI qazan</h2><p>Şəxsi promokodunu profilindən paylaş.</p><button class="promo-button" id="invite-open">Promokodumu göstər</button></div></article>
+<article class="campaign-card friends-slide"><div class="mascot-window friends-art"><img src="assets-mascot-03.png" alt="Lumi bonus maskotları" draggable="false"></div><div class="campaign-copy"><span class="eyebrow">İSTƏYƏ BAĞLI REKLAM BONUSU</span><h2 id="lumi-ad-title">Reklam izlə,<br>300 LUMI qazan</h2><p id="lumi-ad-copy">2 saatdan bir · yarışa daxil olmayan şəxsi bonus.</p><button class="promo-button" id="lumi-ad-open">Bonusu aç</button></div></article>
 <article class="campaign-card social-slide"><div class="mascot-window social-art"><img src="assets-mascot-01.png" alt="Ürək tutan günəş maskotu" draggable="false"></div><div class="campaign-copy"><span class="eyebrow">LUMI İCMASI</span><h2>Bizi Instagram-da izlə</h2><p>Səhifəmizi ilk dəfə aç, +50 LUMI qazan.</p><button class="promo-button" id="instagram-open">Instagram ↗</button></div></article>
 <article class="campaign-card premium-slide"><div class="mascot-window premium-art"><img src="assets-mascot-04.png" alt="Oyun oynayan LUMI maskotu" draggable="false"></div><div class="campaign-copy"><span class="eyebrow">GÜNDƏLİK LUMI VAXTI</span><h2>Kliklə, LUMI topla</h2><p>Hər gün 1 dəqiqə maskota toxun, əlavə LUMI qazan.</p><button class="promo-button" id="premium-open">Gündəlik bonusu aç</button></div></article>
 </div><div class="campaign-nav"><button id="campaign-prev" aria-label="Əvvəlki təklif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="campaign-dots"></div><button id="campaign-next" aria-label="Növbəti təklif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
@@ -135,12 +134,12 @@
   <script src="supabase-local.js"></script>
 <script src="server-config.js"></script>
 <script src="auth-storage.js?v=93"></script><script src="server-client.js?v=100"></script>
-<script src="lumi-cloud.js?v=107"></script><script src="lumi-platform.js?v=103"></script>
+<script src="lumi-cloud.js?v=107"></script><script src="lumi-platform.js?v=211"></script>
 <script src="lumi-wallet.js"></script>
 <script src="lumi-ads.js?v=103"></script>
   <script src="app.js?v=103"></script>
-<script src="lumi-community.js?v=103"></script>
+<script src="lumi-community.js?v=211"></script>
 <script src="lumi-statistics.js?v=93"></script>
 <script src="lumi-rewards.js?v=89"></script>
-<script src="auth-google.js?v=93"></script><script src="lumi-notifications.js?v=102"></script></body>
+<script src="auth-google.js?v=93"></script><script src="lumi-notifications.js?v=211"></script><script src="lumi-account-rewards.js?v=211"></script></body>
 </html>

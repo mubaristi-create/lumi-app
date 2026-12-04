@@ -70,3 +70,5 @@
 .lumi-podium{min-height:201px;margin-top:14px}.podium-player>img{margin-top:0}.podium-player>.rank-badges{margin:4px 0 2px;min-height:24px}
 
 .campaign-card[hidden],#weekly-progress[hidden]{display:none!important}
+
+#invite[hidden]{display:none!important} .game-card.tiles-card img{object-fit:cover;object-position:center}

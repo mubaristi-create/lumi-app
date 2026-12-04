@@ -16,7 +16,7 @@
   }
   const status=document.createElement('p');status.role='status';dialog.append(status);const close=document.createElement('button');close.className='button-soft';close.textContent='Hazırdır';close.style.cssText='width:100%;margin-top:16px';close.onclick=()=>dialog.close();dialog.append(close);dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();
  }
- function mount(){const place=document.querySelector('.profile-page .profile-hero,#home-page .bonus-hub');if(!place||document.getElementById('push-preferences'))return;const b=document.createElement('button');b.id='push-preferences';b.className='button-soft';b.textContent='🔔 Bildiriş ayarları';b.onclick=open;place.append(b)}
+ function mount(){const place=document.querySelector('.profile-page #profile-settings');if(!place||document.getElementById('push-preferences'))return;const b=document.createElement('button');b.id='push-preferences';b.className='button-soft';b.textContent='🔔 Bildiriş ayarları';b.onclick=open;place.append(b)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
  window.addEventListener('lumi:notification-received',()=>window.dispatchEvent(new Event('lumi:native-active')));
  window.LumiNotificationSettings={open};

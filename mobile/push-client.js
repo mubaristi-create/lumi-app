@@ -37,8 +37,9 @@ export async function installPush(platform='android',nativeStorage=null){
   },
   async disable(){await rpc('lumi_push_unregister',{p_installation:install});await rpc('lumi_notification_settings',{p_changes:{push_enabled:false}});token=null;registeredUser=null},
   async beforeSignOut(){if(registeredUser)await rpc('lumi_push_unregister',{p_installation:install}).catch(()=>{});registeredUser=null},
-  async active(){if(!window.LumiServer)return false;const p=await rpc('lumi_notification_settings');return p.push_enabled}
+  async active(){if(!window.LumiServer)return false;const p=await rpc('lumi_notification_settings');return p.push_enabled&&(await PushNotifications.checkPermissions()).receive==='granted'}
  };
+ window.dispatchEvent(new Event('lumi:push-ready'));
  const ready=()=>{
   const client=window.LumiServer.client;
   client.auth.onAuthStateChange(()=>{setTimeout(async()=>{try{const p=await window.LumiPush.active();if(p&&(await PushNotifications.checkPermissions()).receive==='granted')await PushNotifications.register()}catch{}},0)});
