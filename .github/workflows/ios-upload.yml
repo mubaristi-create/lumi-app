@@ -1,0 +1,73 @@
+name: Upload verified Lumi iOS build
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Run ID containing the signed Lumi archive artifact'
+        required: true
+        type: string
+      build_number:
+        description: 'Build number of that signed archive'
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  upload:
+    if: inputs.source_run_id == '49363124409' && inputs.build_number == '34'
+    runs-on: macos-15-intel
+    environment: ios-release
+    timeout-minutes: 25
+    env:
+      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      IOS_BUILD_NUMBER: ${{ inputs.build_number }}
+    steps:
+      - name: Check out trusted release tools
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: release-tools
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Check API secret formats
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: bash release-tools/.github/scripts/upload-testflight-api.sh --check
+      - name: Validate archive selection
+        run: |
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]] && [[ "$IOS_BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/download-artifact@v4
+        with:
+          name: Lumi-iOS-TestFlight-${{ inputs.build_number }}
+          path: signed-build
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id }}
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.3'
+      - name: Check signed application identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f signed-build/App.ipa
+          test "$(shasum -a 256 signed-build/App.ipa | cut -c1-64)" = "612c8ff85b602e05a036c93eaa0f2e996b97e24c93ea55a439408f3ad8eaca32"
+          unzip -q signed-build/App.ipa -d verify-app
+          app="verify-app/Payload/App.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = az.playlumio.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")" = 2.1.0
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = "$IOS_BUILD_NUMBER"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements :- "$app" > entitlements.plist 2>/dev/null
+          test "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.team-identifier' entitlements.plist)" = 248HG7USHB
+          shasum -a 256 signed-build/App.ipa
+      - name: Validate and upload to App Store Connect with API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: bash release-tools/.github/scripts/upload-testflight-api.sh signed-build/App.ipa
+
+
